@@ -85,12 +85,22 @@ export class AuthService {
     if (!token) return false;
 
     try {
-      // Basic token validation - check if it's not expired
-      const payload = JSON.parse(atob(token.split('.')[1]));
+      // Decode JWT payload (supports base64url) and check expiration
+      const payload = this.decodeJwtPayload(token);
       const currentTime = Date.now() / 1000;
       return payload.exp > currentTime;
     } catch {
       return false;
     }
+  }
+
+  private decodeJwtPayload(token: string): any {
+    const parts = token.split('.');
+    if (parts.length !== 3) throw new Error('Invalid JWT');
+    const base64Url = parts[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+    const json = atob(padded);
+    return JSON.parse(json);
   }
 }

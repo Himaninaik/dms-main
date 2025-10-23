@@ -12,7 +12,8 @@ import { AppComponent } from './app/app.component';
 import { importProvidersFrom } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
-import { appRouterProviders } from './app/app-routing.module';
+import { provideRouter } from '@angular/router';
+import { routes } from './app/app.routes';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -20,6 +21,6 @@ bootstrapApplication(AppComponent, {
       ReactiveFormsModule,
       HttpClientModule
     ),
-    appRouterProviders
+    provideRouter(routes)
   ]
 });
